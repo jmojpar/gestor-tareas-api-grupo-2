@@ -122,7 +122,7 @@ def test_get_task_includes_categoria(client):
     assert resp.json()["categoria"] == "Estudio"
 
 
-def test_create_task_returns_201():
+def test_create_task_returns_201(client):
     response = client.post(
         "/tasks/",
         json={"title": "Test"}

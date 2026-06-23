@@ -243,7 +243,61 @@ curl -X PATCH http://127.0.0.1:8000/tasks/2 \
 
 ---
 
-### 5. Eliminar una tarea
+### 5. Marcar una tarea como completada
+
+| Campo  | Valor                       |
+|--------|-----------------------------|
+| Método | `PATCH`                     |
+| Ruta   | `/tasks/{task_id}/complete` |
+
+**Parámetros de ruta:**
+
+| Parámetro | Tipo  | Obligatorio | Descripción              |
+|-----------|-------|-------------|--------------------------|
+| `task_id` | `int` | sí          | Identificador de la tarea|
+
+**Cuerpo de la petición:** ninguno.
+
+Establece el estado de la tarea a `done` sin necesidad de enviar un body completo.
+
+**Ejemplo de petición:**
+
+```bash
+curl -X PATCH http://127.0.0.1:8000/tasks/2/complete
+```
+
+**Ejemplo de respuesta** (`200 OK`):
+
+```json
+{
+  "id": 2,
+  "title": "Escribir tests",
+  "description": "Cubrir los casos de error",
+  "status": "done",
+  "categoria": null,
+  "created_at": "2026-05-28T10:05:00"
+}
+```
+
+**Error** (`400 Bad Request` — tarea ya completada):
+
+```json
+{
+  "detail": "Task is already completed"
+}
+```
+
+**Error** (`404 Not Found`):
+
+```json
+{
+  "detail": "Tarea no encontrada"
+}
+```
+
+---
+
+### 7. Eliminar una tarea
 
 | Campo  | Valor              |
 |--------|--------------------|
@@ -274,7 +328,7 @@ curl -X DELETE http://127.0.0.1:8000/tasks/2
 
 ---
 
-### 6. Eliminar todas las tareas
+### 8. Eliminar todas las tareas
 
 | Campo  | Valor      |
 |--------|------------|

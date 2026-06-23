@@ -162,3 +162,36 @@ def delete_task(task_id: int, db: Session = Depends(get_db)):
     task = get_task_or_404(task_id, db)
     db.delete(task)
     db.commit()
+
+
+# Marca una tarea como completada sin necesidad de enviar body
+@router.patch("/{task_id}/complete", response_model=TaskResponse)
+def complete_task(task_id: int, db: Session = Depends(get_db)):
+    """Marca una tarea como completada estableciendo su estado a ``done``.
+
+    No requiere cuerpo en la petición. Si la tarea ya está en estado
+    ``done``, devuelve un error 400.
+
+    Args:
+        task_id (int): Identificador único de la tarea a completar.
+        db (Session): Sesión activa de SQLAlchemy inyectada por ``get_db``.
+
+    Returns:
+        TaskResponse: Representación de la tarea con el estado actualizado
+            a ``done``.
+
+    Raises:
+        HTTPException: Con código 404 si no existe una tarea con el
+            ``task_id`` proporcionado.
+        HTTPException: Con código 400 si la tarea ya tiene estado ``done``.
+    """
+    task = get_task_or_404(task_id, db)
+    if task.status == TaskStatus.done:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Task is already completed",
+        )
+    task.status = TaskStatus.done
+    db.commit()
+    db.refresh(task)
+    return task

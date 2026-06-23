@@ -297,7 +297,7 @@ curl -X PATCH http://127.0.0.1:8000/tasks/2/complete
 
 ---
 
-### 7. Eliminar una tarea
+### 6. Eliminar una tarea
 
 | Campo  | Valor              |
 |--------|--------------------|
@@ -328,7 +328,7 @@ curl -X DELETE http://127.0.0.1:8000/tasks/2
 
 ---
 
-### 8. Eliminar todas las tareas
+### 7. Eliminar todas las tareas
 
 | Campo  | Valor      |
 |--------|------------|
